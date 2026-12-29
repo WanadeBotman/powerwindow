@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://wanadebotman.github.io/powerwindow/"><b>Live demo</b></a>
+  <a href="https://powerwindow.netlify.app"><b>Live demo</b></a>
 </p>
 
 ![PowerWindow on desktop](docs/screenshot-desktop.png)
@@ -79,7 +79,9 @@ Then open http://localhost:5173.
 
 ## Deployment
 
-Every push to `main` runs [the deploy workflow](.github/workflows/deploy.yml): it lints, tests, builds and publishes `dist/` to GitHub Pages. To turn it on in a fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+The live site is hosted on [Netlify](https://www.netlify.com), using the settings in [`netlify.toml`](netlify.toml).
+
+The repository also includes [a GitHub Pages workflow](.github/workflows/deploy.yml) that lints, tests, builds and publishes `dist/` on every push to `main`. To use it in a fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
 
 ## Project layout
 

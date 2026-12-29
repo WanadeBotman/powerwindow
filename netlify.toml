@@ -1,0 +1,13 @@
+# Netlify builds the site from this repository and serves dist/.
+# Missing paths get public/404.html automatically.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
