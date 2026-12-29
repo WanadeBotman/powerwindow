@@ -1,0 +1,163 @@
+<!doctype html>
+<!--
+  Not-found page. GitHub Pages serves this file for any address that doesn't exist.
+  It stands alone, with styles and icon inline, so it works at any depth of URL.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Cpath fill='%23ffd60a' d='M12 19a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2zM12 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a7 7 0 0 1-7-7z'/%3E%3Cpath fill='%233a3a3c' d='M34 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a7 7 0 0 1-7 7h-9a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"
+    />
+    <title>Page not found · PowerWindow</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f5f5f7, #000000);
+        --card: light-dark(#ffffff, #1c1c1e);
+        --fill: light-dark(#f2f2f5, #2c2c2e);
+        --fill-hover: light-dark(#e8e8ed, #3a3a3c);
+        --ink: light-dark(#1d1d1f, #f5f5f7);
+        --soft: light-dark(#5e5e63, #a1a1a6);
+        --mute: light-dark(#6e6e73, #8d8d93);
+        --sun: #ffd60a;
+        --dark-pane: light-dark(#d2d2d7, #2c2c2e);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
+        --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.5 var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      header, footer { padding: 16px max(4vw, 16px); }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--display); text-decoration: none; }
+      .brand svg { width: 28px; height: 28px; }
+
+      main {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0;
+        padding: 24px max(4vw, 16px) 48px;
+        text-align: center;
+        animation: rise 500ms var(--ease) both;
+      }
+      /* The logo with every pane dark: this page has no power. */
+      .mark { width: 72px; height: 72px; margin-bottom: 24px; }
+      .mark .pane { fill: #3a3a3c; }
+      /* Once, on arrival, the top pane tries to come on and fails. */
+      .mark .p1 { animation: fail 1.4s var(--ease) 400ms both; }
+
+      /* 404 lit like the day bar, with an outage band through the 0. */
+      .code {
+        margin: 0;
+        font: 800 clamp(120px, 30vw, 240px)/0.86 var(--display);
+        letter-spacing: -0.06em;
+        padding-right: 0.06em;
+        background: linear-gradient(90deg, var(--sun) 0 38%, var(--dark-pane) 38% 62%, var(--sun) 62% 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-variant-numeric: tabular-nums;
+      }
+      h1 { margin: 32px 0 8px; font: 600 clamp(24px, 4vw, 32px)/1.15 var(--display); letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance; }
+      p { margin: 0; max-width: 40ch; color: var(--soft); text-wrap: pretty; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-weight: 500;
+        text-decoration: none;
+        background: var(--ink);
+        color: var(--bg);
+        transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+      }
+      .button:hover { background: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+      .button:active { transform: scale(0.97); }
+      .button.quiet { background: var(--fill); color: var(--ink); }
+      .button.quiet:hover { background: var(--fill-hover); }
+      :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--ink) 70%, transparent); }
+      .path { margin-top: 24px; font-size: 13px; color: var(--mute); word-break: break-all; }
+      .path code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      footer { font-size: 13px; color: var(--mute); text-align: center; }
+
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+      @keyframes fail {
+        0%, 100% { fill: #3a3a3c; }
+        8% { fill: var(--sun); }
+        14% { fill: #3a3a3c; }
+        22% { fill: var(--sun); }
+        30% { fill: #3a3a3c; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        main, .mark .p1 { animation: none; }
+        .button { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand home" href="./">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1d1d1f" />
+          <path fill="#ffd60a" d="M12 19a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2zM12 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a7 7 0 0 1-7-7z" />
+          <path fill="#3a3a3c" d="M34 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a7 7 0 0 1-7 7h-9a2 2 0 0 1-2-2z" />
+        </svg>
+        PowerWindow
+      </a>
+    </header>
+
+    <main>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1d1d1f" />
+        <path class="pane p1" d="M12 19a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z" />
+        <path class="pane" d="M12 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a7 7 0 0 1-7-7z" />
+        <path class="pane" d="M34 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a7 7 0 0 1-7 7h-9a2 2 0 0 1-2-2z" />
+      </svg>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page is in a load-shedding slot</h1>
+      <p>The link may be broken, or the page has moved. The planner itself still has power.</p>
+      <div class="actions">
+        <a class="button home" href="./">Back to the planner</a>
+        <a class="button quiet" id="report" href="mailto:botmanwanade11@gmail.com?subject=PowerWindow%20broken%20link">Report a broken link</a>
+      </div>
+      <p class="path" id="path" hidden>Not found: <code></code></p>
+    </main>
+
+    <footer>Page not found · Error 404</footer>
+
+    <script>
+      // On GitHub Pages a project site lives under /<repo>/, and this page can be served at any
+      // depth, so point the home links at the site's real root instead of "./".
+      ;(() => {
+        const parts = location.pathname.split('/').filter(Boolean)
+        const root = location.hostname.endsWith('github.io') && parts.length ? `/${parts[0]}/` : '/'
+        for (const a of document.querySelectorAll('a.home')) a.href = root
+        const path = document.getElementById('path')
+        path.querySelector('code').textContent = location.pathname
+        path.hidden = false
+        const report = document.getElementById('report')
+        report.href += '&body=' + encodeURIComponent('This address did not work: ' + location.href)
+      })()
+    </script>
+  </body>
+</html>

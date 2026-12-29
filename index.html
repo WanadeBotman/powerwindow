@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" id="favicon" />
+    <script>
+      // Tab icon animation while loading: the logo's panes power on one by one and the
+      // last one flickers off, like the loading screen. Browsers don't animate SVG favicons,
+      // so this swaps frames. window.pwIcon.start() and .stop() let the app reuse it.
+      ;(() => {
+        const link = document.getElementById('favicon')
+        const still = link.href
+        const panes = [
+          'M12 19a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z',
+          'M12 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a7 7 0 0 1-7-7z',
+          'M34 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a7 7 0 0 1-7 7h-9a2 2 0 0 1-2-2z',
+        ]
+        const frame = (lit) =>
+          'data:image/svg+xml,' +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d1d1f"/>' +
+              panes.map((d, i) => '<path d="' + d + '" fill="' + (lit[i] ? '#ffd60a' : '#3a3a3c') + '"/>').join('') +
+              '</svg>',
+          )
+        // Off, top on, bottom-left on, last pane flickers on, then off; hold on the logo.
+        const frames = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 1, 0], [1, 1, 0], [1, 1, 0], [0, 0, 0]].map(frame)
+        let timer = 0
+        let users = 0
+        window.pwIcon = {
+          start() {
+            users++
+            if (timer || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+            let i = 0
+            const tick = () => (link.href = frames[i++ % frames.length])
+            tick()
+            timer = setInterval(tick, 200)
+          },
+          stop() {
+            users = Math.max(0, users - 1)
+            if (users || !timer) return
+            clearInterval(timer)
+            timer = 0
+            link.href = still
+          },
+        }
+        window.pwIcon.start()
+      })()
+    </script>
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Plan your day around load-shedding: see your area's outages, check your backup battery, and find the best time to run heavy appliances." />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>PowerWindow: load-shedding planner</title>
+    <!--
+      Loading screen. Styled inline so it shows before the app's code and styles arrive.
+      The window powers on pane by pane; the last pane flickers off, like a load-shedding slot.
+    -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        font: 600 20px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif;
+        letter-spacing: -0.01em;
+        transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 400ms;
+      }
+      @media (prefers-color-scheme: dark) {
+        #splash { background: #000; color: #f5f5f7; }
+      }
+      #splash svg { width: 72px; height: 72px; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+      #splash .pane { fill: #3a3a3c; animation: pw-on 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      #splash .p2 { animation-delay: 160ms; }
+      #splash .p3 { animation-name: pw-flicker; animation-delay: 320ms; }
+      #splash span { opacity: 0.9; }
+      #splash.out { opacity: 0; visibility: hidden; }
+      #splash.out svg { transform: scale(1.06); }
+      @keyframes pw-on { 0% { fill: #3a3a3c; } 18%, 88% { fill: #ffd60a; } 100% { fill: #3a3a3c; } }
+      @keyframes pw-flicker { 0% { fill: #3a3a3c; } 14%, 34% { fill: #ffd60a; } 42%, 100% { fill: #3a3a3c; } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash .pane { animation: none; fill: #ffd60a; }
+        #splash .p3 { fill: #3a3a3c; }
+        #splash svg { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="status" aria-label="Loading PowerWindow">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1d1d1f" />
+        <path class="pane p1" d="M12 19a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v7a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z" />
+        <path class="pane p2" d="M12 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a7 7 0 0 1-7-7z" />
+        <path class="pane p3" d="M34 34a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a7 7 0 0 1-7 7h-9a2 2 0 0 1-2-2z" />
+      </svg>
+      <span aria-hidden="true">PowerWindow</span>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
