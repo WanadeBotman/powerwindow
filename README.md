@@ -44,7 +44,7 @@ All times are South African time (SAST, UTC+2), whatever time zone the browser i
 
 ## Demo mode and live mode
 
-Out of the box PowerWindow runs in **demo mode**: schedules come from a generated sample that follows the shape of real stage rotations. It needs no keys or server, which is what the GitHub Pages build uses.
+Out of the box PowerWindow runs in **demo mode**: schedules come from a generated sample that follows the shape of real stage rotations. It needs no keys or server, which is what the live site uses.
 
 **Live mode** (in progress) reads real schedules from the [EskomSePush API](https://eskomsepush.gumroad.com/l/api) through a Supabase Edge Function, so the API token never reaches the browser, and saves each user's area, battery and appliances to their account. To try it, copy `.env.example` to `.env` and fill in your Supabase project URL and anon key. Without those values the app stays in demo mode.
 
@@ -79,9 +79,7 @@ Then open http://localhost:5173.
 
 ## Deployment
 
-The live site is hosted on [Netlify](https://www.netlify.com), using the settings in [`netlify.toml`](netlify.toml).
-
-The repository also includes [a GitHub Pages workflow](.github/workflows/deploy.yml) that lints, tests, builds and publishes `dist/` on every push to `main`. To use it in a fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+The live site is hosted on [Netlify](https://www.netlify.com). Every push to `main` builds and deploys automatically, using the settings in [`netlify.toml`](netlify.toml).
 
 ## Project layout
 
